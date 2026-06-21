@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: codecraftsmanquiz
+    env: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn codecraftsmanquiz.wsgi:application"

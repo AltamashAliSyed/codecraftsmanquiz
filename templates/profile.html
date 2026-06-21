@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background-color:#f5f7fb;
+        }
+
+        .profile-container{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .profile-card{
+            width:450px;
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        .profile-pic{
+            width:150px;
+            height:150px;
+            border-radius:50%;
+            object-fit:cover;
+            border:4px solid #0d6efd;
+            margin-bottom:20px;
+        }
+
+        .info-box{
+            background:#f8f9fa;
+            padding:12px;
+            border-radius:10px;
+            margin-bottom:12px;
+            text-align:left;
+        }
+
+        .btn-custom{
+            width:100%;
+            margin-top:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="profile-container">
+    <div class="profile-card">
+
+        <h2 class="mb-4">My Profile</h2>
+
+        {% if request.user.profile.profile_pic %}
+            <img src="{{ request.user.profile.profile_pic.url }}"
+                 class="profile-pic">
+        {% else %}
+            <img src="https://via.placeholder.com/150"
+                 class="profile-pic">
+        {% endif %}
+
+        <div class="info-box">
+            <strong>Username:</strong>
+            {{ request.user.username }}
+        </div>
+
+        <div class="info-box">
+            <strong>Instagram:</strong>
+            {{ request.user.profile.instagram_username }}
+        </div>
+
+        <div class="info-box">
+            <strong>Email:</strong>
+            {{ request.user.email }}
+        </div>
+
+        
+
+        <a href="{% url 'edit_profile' %}"
+           class="btn btn-primary btn-custom">
+            Edit Profile
+        </a>
+
+        
+
+        <a href="{% url 'delete_account' %}"
+           class="btn btn-danger btn-custom">
+            Delete Account
+        </a>
+
+        <a href="{% url 'home' %}"
+           class="btn btn-success btn-custom">
+            Home
+        </a>
+
+        <a href="/logout/"
+           class="btn btn-dark btn-custom">
+            Logout
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f5f7fb;
+        }
+
+        .result-container{
+            max-width:900px;
+            margin:40px auto;
+        }
+
+        .score-card{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .result-card{
+            background:white;
+            padding:20px;
+            border-radius:15px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom:20px;
+        }
+
+        .correct{
+            color:green;
+            font-weight:bold;
+        }
+
+        .wrong{
+            color:red;
+            font-weight:bold;
+        }
+
+        .action-btn{
+            width:100%;
+            margin-top:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container result-container">
+
+    <div class="score-card">
+        <h1>🎯 Quiz Result</h1>
+
+        <h2 class="text-primary">
+            Score: {{ score }}/{{ total }}
+        </h2>
+
+        <p class="text-muted">
+            Great job! Review your answers below.
+        </p>
+    </div>
+
+    {% for r in results %}
+
+    <div class="result-card">
+
+        <h4>
+            {{ forloop.counter }}. {{ r.question }}
+        </h4>
+
+        {% if r.correct %}
+
+            <p class="correct">
+                ✅ Correct Answer
+            </p>
+
+        {% else %}
+
+            <p class="wrong">
+                ❌ Wrong Answer
+            </p>
+
+            <div class="alert alert-danger">
+                <strong>Your Answer:</strong>
+                {{ r.selected }}
+            </div>
+
+            <div class="alert alert-success">
+                <strong>Correct Answer:</strong>
+                {{ r.correct_answer }}
+            </div>
+
+        {% endif %}
+
+        <div class="alert alert-info">
+            <strong>Explanation:</strong>
+            {{ r.explanation }}
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+    <a href="{% url 'download_pdf' %}"
+       class="btn btn-primary action-btn">
+       📄 Download PDF Report
+    </a>
+
+    <a href="/home/"
+       class="btn btn-success action-btn">
+       🏠 Back Home
+    </a>
+
+</div>
+
+</body>
+</html>
